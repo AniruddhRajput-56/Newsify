@@ -103,7 +103,7 @@
 import axios from "axios";
 
 const apiClient = axios.create({
-  baseURL: "/api",
+  baseURL: "https://newsifywebapp-pjc5g3q1m-aniruddhrajput-56s-projects.vercel.app",
   timeout: 10000,
 });
 
