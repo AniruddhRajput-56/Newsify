@@ -1,6 +1,16 @@
 import axios from "axios";
 
 export default async function handler(req, res) {
+  // CORS Headers
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  // Handle preflight request
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
   try {
     const {
       type = "latest",
@@ -38,17 +48,17 @@ export default async function handler(req, res) {
 
     const { data } = await axios.get(
       `https://gnews.io/api/v4${endpoint}`,
-      {
-        params,
-      }
+      { params }
     );
 
-    res.status(200).json(data);
+    return res.status(200).json(data);
+
   } catch (error) {
     console.error(error.response?.data || error.message);
 
-    res.status(error.response?.status || 500).json({
-      message: error.response?.data || error.message,
+    return res.status(error.response?.status || 500).json({
+      error: error.message,
+      details: error.response?.data,
     });
   }
 }
