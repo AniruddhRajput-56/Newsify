@@ -92,18 +92,18 @@
 //     name: "English",
 //   },
 //   {
+//     code: "hi",
+//     name: "हिंदी",
+//   },
+//   {
 //     code: "gu",
 //     name: "Gujarati",
 //   },
 // ];
-
 import axios from "axios";
 
-// Replace with your actual GNews API Key
-export const API_KEY = "4a8e2e059008a3adb9590552a205e1b2";
-
 const apiClient = axios.create({
-  baseURL: "https://gnews.io/api/v4",
+  baseURL: "/api",
   timeout: 10000,
 });
 
@@ -114,35 +114,13 @@ export const fetchNews = async ({
   language = "en",
 }) => {
   try {
-    let endpoint = "";
-    let params = {
-      apikey: API_KEY,
-      lang: language,
-      country: "in",
-      max: 10,
-    };
-
-    switch (type) {
-      case "latest":
-        endpoint = "/top-headlines";
-        break;
-
-      case "category":
-        endpoint = "/top-headlines";
-        params.category = category;
-        break;
-
-      case "search":
-        endpoint = "/search";
-        params.q = query;
-        break;
-
-      default:
-        endpoint = "/top-headlines";
-    }
-
-    const { data } = await apiClient.get(endpoint, {
-      params,
+    const { data } = await apiClient.get("/news", {
+      params: {
+        type,
+        category,
+        query,
+        language,
+      },
     });
 
     return data;
@@ -165,7 +143,7 @@ export const fetchNews = async ({
           throw new Error("Server Error");
 
         default:
-          throw new Error(error.response.data?.errors?.[0] || "API Error");
+          throw new Error("API Error");
       }
     }
 
