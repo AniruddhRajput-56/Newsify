@@ -1,23 +1,19 @@
 {
   "version": 2,
-  "public": true,
   "builds": [
     {
       "src": "package.json",
       "use": "@vercel/static-build",
       "config": {
-        "distDir": "build"
+        "distDir": "dist"
       }
     }
   ],
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "/index.html",
+      "dest": "dist/index.html",
       "status": 200
     }
-  ],
-  "env": {
-    "REACT_APP_API_KEY": "@react_app_api_key"
-  }
+  ]
 }
