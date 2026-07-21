@@ -1,7 +1,7 @@
 import axios from "axios";
 
 // Replace with your actual GNews API Key
-export const API_KEY = "4a8e2e059008a3adb9590552a205e1b2";
+const API_KEY = import.meta.env.GNEWS_API_KEY;
 
 const apiClient = axios.create({
   baseURL: "https://gnews.io/api/v4",
