@@ -2,7 +2,6 @@
   "name": "newsify",
   "version": "1.0.0",
   "description": "A React News Web Application using Parcel Bundler and GNews API",
-  "homepage": "https://newsify-xxx.vercel.app",
   "scripts": {
     "start": "parcel src/index.html",
     "build": "parcel build src/index.html --dist-dir dist",
@@ -28,14 +27,11 @@
   "devDependencies": {
     "@parcel/transformer-react-refresh-wrap": "^2.16.4",
     "@parcel/transformer-sass": "^2.10.2",
+    "buffer": "^6.0.3",
     "parcel": "^2.15.4"
   },
   "browserslist": [
     "> 1%",
     "last 2 versions"
-  ],
-  "engines": {
-    "node": "18.x",
-    "npm": "9.x"
-  }
+  ]
 }

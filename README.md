@@ -39,18 +39,13 @@ cd newsify
 npm install
 ```
 
-### 3. Create .env File
-```env
-REACT_APP_API_KEY=your_gnews_api_key_here
-```
-
-### 4. Get API Key
+### 3. Get API Key
 - Visit https://gnews.io/
 - Sign up for free account
 - Copy your API key
 - Add to .env file
 
-### 5. Start App
+### 4. Start App
 ```bash
 npm start
 ```
