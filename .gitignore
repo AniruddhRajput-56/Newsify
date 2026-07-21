@@ -1,10 +1,6 @@
-# Dependencies
 node_modules/
-
-# Parcel
 .parcel-cache/
 dist/
-
-
-# IDE
-.vscode/
+.env.local
+.env
+.DS_Store
