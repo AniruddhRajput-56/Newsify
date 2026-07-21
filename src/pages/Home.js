@@ -38,133 +38,78 @@ function Home({ language }) {
   };
 
   const fetchNewsData = async () => {
-    setLoading(true);
-    setError("");
-    setNews([]);
+  setLoading(true);
+  setError("");
 
-    try {
-      let response;
+  try {
+    let response;
 
-      if (query) {
-        setPageTitle(
-          language === "hi"
-            ? `खोज परिणाम : ${query}`
-            : language === "gu"
-            ? `શોધ પરિણામ : ${query}`
-            : `Search Results : ${query}`
-        );
-
-        response = await fetchNews({
-          type: "search",
-          query,
-          language
-        });
-      } else if (category) {
-        const titles = {
-          general:
-            language === "hi"
-              ? "सामान्य समाचार"
-              : language === "gu"
-              ? "સામાન્ય સમાચાર"
-              : "General News",
-          world:
-            language === "hi"
-              ? "विश्व समाचार"
-              : language === "gu"
-              ? "વિશ્વ સમાચાર"
-              : "World News",
-          nation:
-            language === "hi"
-              ? "राष्ट्रीय समाचार"
-              : language === "gu"
-              ? "રાષ્ટ્રીય સમાચાર"
-              : "Nation News",
-          business:
-            language === "hi"
-              ? "व्यापार समाचार"
-              : language === "gu"
-              ? "બિઝનેસ સમાચાર"
-              : "Business News",
-          technology:
-            language === "hi"
-              ? "प्रौद्योगिकी समाचार"
-              : language === "gu"
-              ? "ટેકનોલોજી સમાચાર"
-              : "Technology News",
-          entertainment:
-            language === "hi"
-              ? "मनोरंजन समाचार"
-              : language === "gu"
-              ? "મનોરંજન સમાચાર"
-              : "Entertainment News",
-          sports:
-            language === "hi"
-              ? "खेल समाचार"
-              : language === "gu"
-              ? "રમતગમત સમાચાર"
-              : "Sports News",
-          science:
-            language === "hi"
-              ? "विज्ञान समाचार"
-              : language === "gu"
-              ? "વિજ્ઞાન સમાચાર"
-              : "Science News",
-          health:
-            language === "hi"
-              ? "स्वास्थ्य समाचार"
-              : language === "gu"
-              ? "આરોગ્ય સમાચાર"
-              : "Health News",
-        };
-
-        setPageTitle(titles[category] || "Latest News");
-
-        response = await fetchNews({
-          type: "category",
-          category,
-          language
-        });
-      } else {
-        setPageTitle(
-          language === "hi"
-            ? "नवीनतम समाचार"
-            : language === "gu"
-            ? "તાજા સમાચાર"
-            : "Latest News"
-        );
-
-        response = await fetchNews({
-          type: "latest",
-          language
-        });
-      }
-
-      if (response?.articles?.length > 0) {
-        setNews(response.articles);
-      } else {
-        setNews(getDummyNews());
-        setError(
-          language === "hi"
-            ? "डेमो समाचार दिखाए जा रहे हैं।"
-            : language === "gu"
-            ? "ડેમો સમાચાર બતાવવામાં આવી રહ્યા છે."
-            : "Showing demo news."
-        );
-      }
-    } catch (err) {
-      console.log(err);
-      setNews(getDummyNews());
-      setError(
+    if (query) {
+      setPageTitle(
         language === "hi"
-          ? "API उपलब्ध नहीं है। डेमो समाचार दिखाए जा रहे हैं।"
+          ? `खोज परिणाम : ${query}`
           : language === "gu"
-          ? "API ઉપલબ્ધ નથી. ડેમો સમાચાર બતાવવામાં આવી રહ્યા છે."
-          : "API unavailable. Showing demo news."
+          ? `શોધ પરિણામ : ${query}`
+          : `Search Results : ${query}`
       );
-    } finally {
-      setLoading(false);
+
+      response = await fetchNews({
+        type: "search",
+        query,
+        language,
+      });
+    } else if (category) {
+      const titles = {
+        general: language === "hi" ? "सामान्य समाचार" : language === "gu" ? "સામાન્ય સમાચાર" : "General News",
+        world: language === "hi" ? "विश्व समाचार" : language === "gu" ? "વિશ્વ સમાચાર" : "World News",
+        nation: language === "hi" ? "राष्ट्रीय समाचार" : language === "gu" ? "રાષ્ટ્રીય સમાચાર" : "Nation News",
+        business: language === "hi" ? "व्यापार समाचार" : language === "gu" ? "બિઝનેસ સમાચાર" : "Business News",
+        technology: language === "hi" ? "प्रौद्योगिकी समाचार" : language === "gu" ? "ટેકનોલોજી સમાચાર" : "Technology News",
+        entertainment: language === "hi" ? "मनोरंजन समाचार" : language === "gu" ? "મનોરંજન સમાચાર" : "Entertainment News",
+        sports: language === "hi" ? "खेल समाचार" : language === "gu" ? "રમતગમત સમાચાર" : "Sports News",
+        science: language === "hi" ? "विज्ञान समाचार" : language === "gu" ? "વિજ્ઞાન સમાચાર" : "Science News",
+        health: language === "hi" ? "स्वास्थ्य समाचार" : language === "gu" ? "આરોગ્ય સમાચાર" : "Health News",
+      };
+
+      setPageTitle(titles[category] || "Latest News");
+
+      response = await fetchNews({
+        type: "category",
+        category,
+        language,
+      });
+    } else {
+      setPageTitle(
+        language === "hi"
+          ? "नवीनतम समाचार"
+          : language === "gu"
+          ? "તાજા સમાચાર"
+          : "Latest News"
+      );
+
+      response = await fetchNews({
+        type: "latest",
+        language,
+      });
     }
-  };
+
+    if (response?.articles?.length > 0) {
+      setNews(response.articles);
+      setError("");
+    } else {
+      setNews(getDummyNews());
+      setError("Showing demo news.");
+    }
+  } catch (err) {
+    console.error(err);
+
+    setNews(getDummyNews());
+    setError("API unavailable. Showing demo news.");
+  } finally {
+    setLoading(false);
+  }
+};
+  
 
   return (
     <div className="container py-3">

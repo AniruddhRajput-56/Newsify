@@ -1,7 +1,6 @@
 import axios from "axios";
 
-// Replace with your actual GNews API Key
-const API_KEY = import.meta.env.GNEWS_API_KEY;
+const API_KEY = process.env.GNEWS_API_KEY;
 
 const apiClient = axios.create({
   baseURL: "https://gnews.io/api/v4",
@@ -9,15 +8,20 @@ const apiClient = axios.create({
 });
 
 export const fetchNews = async ({
+  
   type = "latest",
   category = "general",
   query = "",
   language = "en",
 }) => {
+  if (!API_KEY) {
+    throw new Error("GNews API key is missing. Add it to your .env file or set window.__GNEWS_API_KEY__.");
+  }
+
   try {
     let endpoint = "";
     let params = {
-      apikey: API_KEY,
+      apikey:API_KEY,
       lang: language,
       country: "in",
       max: 10,
